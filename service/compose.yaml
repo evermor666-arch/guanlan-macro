@@ -1,0 +1,31 @@
+name: guanlan03
+services:
+  web:
+    build: .
+    image: guanlan-local:0.3
+    restart: unless-stopped
+    environment:
+      GL_PASSWORD: ${GL_PASSWORD:?run install.sh first}
+      GL_BIND: 0.0.0.0
+    volumes: ["store:/data"]
+    ports: ["127.0.0.1:18761:8080"]
+    mem_limit: 320m
+    cpus: 0.50
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=5)"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+  worker:
+    image: guanlan-local:0.3
+    pull_policy: never
+    init: true
+    depends_on: [web]
+    restart: unless-stopped
+    command: ["python","archive.py","worker"]
+    volumes: ["store:/data"]
+    mem_limit: 900m
+    cpus: 1.0
+    shm_size: 256m
+volumes:
+  store:

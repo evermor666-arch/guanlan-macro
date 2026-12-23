@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>观澜 · 中国宏观数据</title><style>
+*{box-sizing:border-box}body{--bg:#f7f6f2;--panel:#fffefa;--ink:#162944;--faint:#586980;--line:#e1e3e5;--gold:#975e17;--trace:#bd771c;--nav:#10203a;margin:0;background:var(--bg);font:15px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}body.dark{color-scheme:dark;--bg:#0f1829;--panel:#162338;--ink:#edf0f4;--faint:#acb8ce;--line:#2b3b54;--gold:#efbf79;--trace:#efbf79}
+header,.row,nav,.brand{display:flex;align-items:center;gap:12px}header{background:var(--nav);color:white;padding:0 5%;min-height:76px;gap:40px}.brand{font-family:STSong,SimSun,serif;font-size:26px;letter-spacing:3px;font-weight:700}header button{background:none;color:#c4cde0;border:0;height:76px;border-radius:0;padding:0 12px}header button.active{box-shadow:inset 0 -3px #efbb6d;color:#fff}nav{gap:22px}main{width:90%;max-width:1390px;margin:42px auto}button,input,select,.btn{background:var(--panel);font:inherit;color:inherit;border:1px solid var(--line);padding:9px 15px;border-radius:7px;min-width:0;max-width:100%}button,.btn,summary{cursor:pointer}button:hover,.btn:hover{color:var(--gold);border-color:var(--trace)}header button:hover{color:white}button.primary{background:var(--ink);color:var(--panel);border:1px solid var(--ink)}input{flex:1}.row{flex-wrap:wrap}.push{margin-left:auto}h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.4;letter-spacing:.02em}h2{font-size:18px}h3{font-size:16px}small,.muted,p{color:var(--faint);font-size:14px}p{margin:8px 0 18px}section,aside,details,form{background:var(--panel);padding:26px 30px;border-radius:12px;border:1px solid var(--line);min-width:0}details,section{margin:18px 0}summary{font-weight:600}summary+*{margin-top:15px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:24px;margin:22px 0}.grid section{margin:0}aside{padding:23px 20px}.number{font:500 44px Georgia;margin:12px 0;letter-spacing:-1px}.gold,a{color:var(--gold)}.item{display:block;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:15px 0;max-width:100%;width:100%;overflow-wrap:anywhere}.item small{display:block}.item.active{color:var(--gold);font-weight:600}.center{max-width:510px;margin:10vh auto;padding:42px}.center input{width:100%;margin:12px 0}.center button{width:100%}.sub{margin:24px 0 0}.small{font-size:13px;padding:6px 10px}.plot{position:relative;margin:15px 0}canvas{display:block;width:100%;height:clamp(280px,43vh,520px)}#tip{position:absolute;pointer-events:none;top:0;background:var(--ink);color:var(--panel);padding:6px 12px;border-radius:6px}#note{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#193050;color:white;padding:15px 24px;border-radius:10px;z-index:9;width:max-content;max-width:95%}#note:empty,[hidden]{display:none!important}a{text-decoration:none}table{width:100%;border-collapse:collapse}td,th{padding:12px 6px;border-top:1px solid var(--line);text-align:left;overflow-wrap:anywhere}.list{max-height:450px;overflow:auto}.line{border-top:1px solid var(--line);padding:15px 0;justify-content:space-between}.thin{max-width:65%}.clear{background:transparent;border:0;padding:4px;color:var(--gold)}.stack{display:grid;gap:12px}.stamp{font:13px Georgia;letter-spacing:.1em;color:#e6bf82}.intro{padding:clamp(26px,6vw,82px);margin:9vh auto;max-width:880px}.intro h1{font-size:clamp(27px,4vw,40px)}
+@media(max-width:980px){.grid{grid-template-columns:1fr}header,nav{gap:12px}header{padding:0 4%}.thin{max-width:100%}.row>*{max-width:100%}}
+@media(max-width:640px){body{font-size:14px}main{margin:22px auto;width:94%}header{flex-wrap:wrap;padding-top:8px;gap:0;min-height:0}header button{height:44px;padding:0 9px}.brand{font-size:21px}.stamp{display:none}nav{order:3;width:100%}section,aside,details,.center{padding:17px}h1{font-size:22px}h2{font-size:16px}.number{font-size:35px}.row{gap:9px}.row input{min-width:110px}.sub{margin-top:15px}.row .push{margin-left:0}.intro{margin-top:4vh}.intro .primary{width:100%}select{max-width:100%;width:100%}small{font-size:13px}}
+.finder{position:relative;flex:1;max-width:455px;margin-left:auto}.finder input{width:100%;background:#ffffff0a;color:white;border-color:#ffffff30}.finder input::placeholder{color:#b7c4d8}#found{position:absolute;width:100%;z-index:4;background:var(--panel);padding:12px 18px;border:1px solid var(--line);max-height:55vh;overflow:auto;box-shadow:0 10px 30px #0003;color:var(--ink)}#found button{height:auto;color:inherit}header{gap:24px;border-bottom:1px solid #ffffff15}.sheet th,.sheet td{text-align:right;padding:10px 15px}.sheet th:first-child,.sheet td:first-child{text-align:left;width:42%}.sheet th{font-size:14px;color:var(--faint);font-weight:400;white-space:nowrap}.sheet td{font:18px Arial}.sheet .clear{color:var(--ink);text-align:left;font:15px/1.5 "Microsoft YaHei",sans-serif}.sheet td:nth-child(2){color:var(--gold);font-weight:600}.sheet tr:hover{background:#bd945613}.sheet svg{vertical-align:middle}.scroll{overflow:auto;margin:20px 0}.sheet tr:first-child td{background:#d9a2480b}.sheet tr:first-child .clear{font-weight:700}body.dark{--bg:#0a1324;--panel:#101e33;--line:#233550}button.primary{background:#efc587;color:#122039;border-color:#efc587}@media(max-width:930px){.stamp{display:none}header{gap:8px}.sheet th,.sheet td{padding:9px 6px}.sheet th:last-child,.sheet td:last-child{display:none}}@media(max-width:720px){header{flex-wrap:wrap}.finder{order:5;flex:auto;max-width:none;width:100%;padding-bottom:10px}.sheet td:nth-child(4),.sheet th:nth-child(4){display:none}.sheet th{font-size:12px}.sheet td{font-size:15px}.sheet .clear{font-size:13px}.sheet td:first-child{width:auto}.sheet{padding:12px}#theme{margin-left:auto}}dialog{width:min(800px,95%);max-height:86vh;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;overflow-wrap:anywhere}dialog::backdrop{background:#061323ad}dialog table{font-size:14px}#perf{white-space:pre-wrap;font-size:14px}.sheet td:first-child button{max-width:100%}</style><body><header><div class="brand"><svg width="42" height="34" viewBox="0 0 42 34" fill="none" stroke="#e5bb7c" stroke-width="2.2"><path d="M1 15C18 18 21 -4 41 6M1 21C20 26 23 1 41 13M1 27C17 35 25 8 41 21"/></svg>观澜</div><nav id="nav" hidden><button onclick="home()" id="charts">数据图表</button><button id="collect" onclick="manage()">采集管理</button></nav><div class="finder" hidden id="finder"><input id="find" placeholder="搜索全部数据表或主题" oninput="findTable()" onkeydown="if(event.key=='Escape')$('found').hidden=true"><div id="found" hidden></div></div><span class="push stamp">V0.3</span><button onclick="theme()" id="theme">深色</button><button id="exit" hidden onclick="logout()">退出</button></header>
+<main id="app"><section class="intro" aria-live="polite"><h2>正在打开数据表…</h2><p>正在读取最近一次保存的记录。</p><button onclick="location.reload()">重新加载</button></section></main><dialog id="auditBox"><div class="row"><h2>收件核对</h2><button class="push small" onclick="this.closest('dialog').close()">关闭</button></div><div id="comparison"></div></dialog><div id="note" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),app=$('app'),e=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+let data={},dir={},key='',view=null,mode='',series=0,kind='line',filter='',clock,login=true,showAll=false
+function theme(change=true){let d=localStorage.glstyle!=='light';if(change)d=!d;document.body.classList.toggle('dark',d);$('theme').textContent=d?'浅色':'深色';localStorage.glstyle=d?'dark':'light';draw()}
+function toast(s){$('note').textContent=s;clearTimeout(clock);clock=setTimeout(()=>$('note').textContent='',5200)}
+async function api(op,args={}){
+ let f=new FormData();f.append('op',op);Object.entries(args).forEach(([k,v])=>f.append(k,v))
+ let begin=performance.now(),r=await fetch('/api',{signal:AbortSignal.timeout(20000),method:'POST',headers:{'X-CSRFToken':document.cookie.match(/csrftoken=([^;]+)/)?.[1]||''},body:f})
+ if(!r.ok)throw Error('请求未完成，请刷新页面重新登录')
+ let payload=await r.text(),j=JSON.parse(payload)
+ if(op=='first'){metrics={请求及解析毫秒:Math.round(performance.now()-begin),服务端处理毫秒:parseFloat((r.headers.get('server-timing')||'').split('dur=')[1])||0,正文大小字节:new Blob([payload]).size}}
+ if(j.error)throw Error(j.error);if(j.login){signin();throw Error('请登录后继续')}return j
+}
+window.addEventListener('unhandledrejection',x=>{x.preventDefault();toast(x.reason.message||'无法连接服务器')})
+function signin(){mode='login';login=true;$('finder').hidden=true;$('nav').hidden=$('exit').hidden=true;app.innerHTML='<form class="center" id="auth"><h1>登录观澜</h1><p>输入安装时生成的私人访问密码。</p><label>访问密码<input type="password" required autocomplete="current-password" id="pw"></label><button class="primary">进入研究台</button></form>'
+$('auth').onsubmit=async ev=>{ev.preventDefault();await api('login',{password:$('pw').value});await start()}}
+async function logout(){await api('logout').catch(()=>{});location.reload()}
+let metrics={},catalogPromise,epoch=0,showBusy=false
+async function catalog(){
+ if(!catalogPromise)catalogPromise=api('catalog').then(r=>{for(let a of r.directory)dir[a[0]]=a;data.latest=r.latest}).catch(e=>{catalogPromise=null;throw e})
+ return catalogPromise
+}
+async function refresh(more=false){
+ await catalog()
+ let s=await api('state',{more:more?'1':''});data=s;$('collect').textContent='采集管理'+(Object.keys(s.holds).length||s.jobs.some(j=>j.status=='异常')?' ·':'')
+}
+async function start(){
+ let t=performance.now()
+ try{
+ data=await api('first')
+ for(let a of data.directory)dir[a[0]]=a
+ key=data.directory[0][0];login=false;$('finder').hidden=false;$('nav').hidden=$('exit').hidden=false
+ tab('charts')
+ if(data.view){view=data.view;series=0;board()}else await home()
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{let nav=performance.getEntriesByType('navigation')[0];metrics.首页请求至显示毫秒=Math.round(performance.now()-t);metrics.文档首字节毫秒=Math.round(nav?.responseStart||0);metrics.测量时间=new Date().toLocaleString()}))
+ }catch(err){if($('auth')&&mode=='login')return;app.innerHTML='<section class="intro"><h2>数据表暂时没有打开</h2><p>请检查隧道连接和后台状态，然后重试。</p><button onclick="location.reload()">重新加载</button></section>'}
+}
+async function auditJob(id){
+ let box=$('auditBox');if(!box.open)box.showModal()
+ $('comparison').textContent='正在核对来源文件…'
+ try{
+ let a=await api('audit',{id}),j=a.job,p=a.prior
+ let open=i=>'<button class="small" onclick="auditJob('+i+')">记录 '+i+'</button>'
+ let raw=(x,proof)=>x&&proof=='摘要一致'?'<a href="/raw/'+x.id+'">下载原件</a>':e(proof)
+ let label=j.snap?(p?(j.snap==p.snap?'与上次内容相同':'本次有新版本，待核对'):'首次取得'):'未生成快照'
+ let details=Object.entries(a.stats).map(([k,v])=>k+' '+v).join('　')||'没有单元格差异'
+ $('comparison').innerHTML='<h3 class="sub">'+e(dir[j.k][3])+'</h3><p>记录 '+j.id+' · '+j.created+' · '+e(j.source)+'　'+e(a.filename.join(''))+'<br>'+e(j.msg)+'</p><b>'+label+'</b><p>本次来源文件　'+raw(j,a.proof)+'　'+(a.proof=='摘要一致'?'摘要一致':'')+(a.recovered?'　中断续跑 '+a.recovered+' 次':'')+'</p>'+
+ (a.links.length?'<div>关联重试　'+a.links.map(open).join(' ')+'</div>':'')+
+ (a.first&&a.first!=j.id?'<p>相同原件首次保存　'+open(a.first)+'</p>':'')+
+ (p?'<div>上次同表同查询　'+open(p.id)+'　'+raw(p,a.oldproof)+'</div>':'')+
+ (j.snap?'<p>'+details+(a.notechange?'　来源说明变化':'')+'</p>':'')+
+ (a.diff.length?'<small>最多显示前 300 处。未返回可能由时间窗口移动造成，保留旧值供核对。</small><table><tr><th>差异</th><th>指标和时期</th><th>上次</th><th>本次</th></tr>'+a.diff.map(([l,n,t,x,y])=>'<tr><td>'+l+'</td><td>'+e(n)+'<br>'+e(t)+'</td><td>'+e(x??(l=='新增位置'?'无此位置':'空白'))+'</td><td>'+e(y??(l=='本次未返回'?'未返回':'空白'))+'</td></tr>').join('')+'</table>':'')
+ }catch(err){$('comparison').textContent='核对失败，请稍后重试。'}
+}
+function tab(t){mode=t;['charts','collect'].forEach(n=>$(n).classList.toggle('active',t==n))}
+async function home(id,toGraph=false){++epoch;
+ tab('charts')
+ if(!data.latest.length){app.innerHTML='<section class="intro"><h1>从第一张官方表开始</h1><p>先从国家统计局读取全国居民消费价格指数。取得数据后，这里会显示各项价格和近期趋势。</p><div class="row"><button class="primary" onclick="runFirst()">获取消费价格指数 →</button><button onclick="manage()">选其他表或上传文件</button></div></section>';return}
+ let a=await api('view',{id:id||data.latest[0].id});if(mode!='charts')return;view=a;series=0;if(toGraph&&a.content[0][0].length>1)render();else board()
+}
+function runFirst(){key=Object.keys(dir)[0];run('one')}
+
+async function findTable(){
+ if(!catalogPromise){$('found').hidden=false;$('found').textContent='正在读取目录…'}await catalog();
+ let val=$('find').value.trim().toLowerCase(),a=Object.values(dir).filter(d=>d[4].toLowerCase().includes(val)).slice(0,40)
+ $('found').hidden=!val
+ $('found').innerHTML=a.map(r=>{let j=data.latest.find(v=>v.k==r[0]);return '<button class="item" onclick="pick(\''+r[0]+'\')">'+e(r[3])+'<small>'+r[1]+' · '+r[2]+'　'+(j?'查看数据':'前往采集')+'</small></button>'}).join('')||'没有匹配的表'
+}
+function pick(k){$('find').value='';$('found').hidden=true;let j=data.latest.find(v=>v.k==k);if(j)home(j.id);else manage(k)}
+function watchBtn(k){return '<button id="follow" class="small" aria-pressed="'+data.watch.includes(k)+'" onclick="toggleWatch()">'+(data.watch.includes(k)?'★ 已关注':'☆ 关注此表')+'</button>'}
+async function toggleWatch(){let k=view.head.k,on=!data.watch.includes(k);await api('watch',{k,on:on?1:0});data.watch=on?[...new Set([...data.watch,k])]:data.watch.filter(x=>x!=k);if($('follow')&&view.head.k==k)$('follow').outerHTML=watchBtn(k);toast(on?'已关注整张表。每日检查范围在采集管理设置。':'已取消关注')}
+function board(){
+ let [[dates,names,vals]]=view.content, h=view.head
+ let ix=dates.map((_,i)=>i).sort((a,b)=>dates[b].localeCompare(dates[a],'zh',{numeric:true}))
+ if(dates[0].includes('季度'))ix=dates.map((_,i)=>i).sort((a,b)=>Number(dates[b].slice(0,4))-Number(dates[a].slice(0,4))||'一二三四'.indexOf(dates[b][6])-'一二三四'.indexOf(dates[a][6]))
+ let line=(v)=>{
+ let a=ix.slice(0,13).reverse().map(i=>v[i]?Number(v[i].replaceAll(',','')):null),b=a.filter(x=>x!=null),lo=Math.min(...b),hi=Math.max(...b)
+ let p=a.map((x,i)=>x==null?'':(i&&a[i-1]!=null?'L':'M')+(2+i*120/Math.max(1,a.length-1))+','+(hi==lo?16:28-(x-lo)*24/(hi-lo))).join('')
+ return '<svg width="124" height="32" viewBox="0 0 124 32"><path d="'+p+'" fill="none" stroke="currentColor" stroke-width="2"/></svg>'}
+ app.innerHTML='<div class="row"><h1>中国宏观数据</h1><select aria-label="切换数据表" class="push thin" id="switch" title="首屏列出最近 25 张表，可搜索全部目录" onchange="home(this.value)">'+data.latest.map(x=>'<option value="'+x.id+'" '+(x.id==h.id?'selected':'')+'>'+e(dir[x.k][3].slice(0,12))+' · '+e(dir[x.k][2])+' / '+e(dir[x.k][1])+'</option>').join('')+'</select></div><section class="sheet"><div class="row"><h2>'+e(dir[h.k][3])+'</h2>'+watchBtn(h.k)+'<small class="push">'+e(['cpi','retail','housing'].includes(h.k)?dir[h.k][2]:'国家统计局')+'　·　待核对</small></div><div class="scroll"><table><thead><tr><th>指标</th>'+ix.slice(0,3).map(i=>'<th>'+e(dates[i])+'</th>').join('')+'<th>近期趋势</th></tr></thead><tbody>'+names.map((n,i)=>'<tr><td><button class="clear" onclick="series='+i+';render()">'+e(n.replace(/\s*[(（]上年同月=100[)）]\s*$/,''))+'</button></td>'+ix.slice(0,3).map(j=>'<td>'+e(vals[i][j]||'—')+'</td>').join('')+'<td class="gold">'+line(vals[i])+'</td></tr>').join('')+'</tbody></table></div><small>点击指标查看走势与来源　·　空白保留为 —　·　'+h.created+' 获取</small></section>'
+}
+function render(){
+ let {head:h,content:[[ds,ns,vs],notes],history}=view,r=dir[h.k],points=ds.map((t,i)=>[t,vs[series][i]]).filter(x=>x[1]!==''&&x[1]!=null)
+ app.innerHTML='<div class="row"><button class="clear" onclick="board()">← 返回表格</button><h1>'+e(r[3])+'</h1><button class="push" onclick="manage(\''+h.k+'\')">管理这张表</button>'+watchBtn(h.k)+'</div><div class="grid"><section><div class="row"><select class="thin" aria-label="选择指标" onchange="series=+this.value;render()">'+ns.map((n,i)=>'<option value="'+i+'" '+(i==series?'selected':'')+'>'+e(n)+'</option>').join('')+'</select><button class="push small" onclick="kind=kind==\'bar\'?\'line\':\'bar\';render()">'+(kind=='bar'?'折线图':'柱状图')+'</button><button class="small" onclick="exportCSV()">导出 CSV</button></div><div class="row"><div class="number">'+e(points[0]?.[1]??'—')+'</div><small>'+e(points[0]?.[0]||'本行暂无数值')+' · '+e(h.status)+'</small></div><div class="plot"><canvas id="graph"></canvas><span id="tip" hidden></span></div><div class="row"><a href="'+r[5]+'" rel="noreferrer" target="_blank">官方来源 ↗</a><small>'+e(h.created)+' 取得 · 空白留缺</small></div></section><aside><h2>最近取得</h2><div class="list sub">'+data.latest.map(x=>'<button class="item '+(x.k==h.k?'active':'')+'" onclick="home('+x.id+')">'+e(dir[x.k][3])+'<small>'+e(dir[x.k][1]+' · '+dir[x.k][2])+'</small></button>').join('')+'</div></aside></div><details><summary>原始数值与历次记录</summary><div class="row"><select aria-label="切换记录" onchange="home(this.value)">'+history.map(([id,t,y,s])=>'<option '+(id==h.id?'selected':'')+' value="'+id+'">'+t+'　'+e(y||'默认期间')+' · '+e(s)+'</option>').join('')+'</select><a href="/raw/'+h.id+'">下载来源文件</a></div><p>'+e(r[4])+' · '+e(h.source)+'</p><table><tr><th>统计期</th><th>'+e(ns[series])+'</th></tr>'+ds.map((d,i)=>'<tr><td>'+e(d)+'</td><td>'+e(vs[series][i]||'—')+'</td></tr>').join('')+'</table><p>'+e(notes)+'</p></details>';draw()
+}
+function draw(){
+ let c=$('graph');if(!c||!view)return
+ let [ds,ns,vs]=view.content[0],vals=vs[series],num=v=>v===''||v==null?null:Number(v.replaceAll(',',''))
+ let seq=d=>d.endsWith("年")?+d.slice(0,4):+d.slice(0,4)*(d.includes('月')?12:4)+(d.includes('月')?parseInt(d.slice(5)):(+d[6]||'一二三四'.indexOf(d[6])+1))
+ let a=ds.map((d,i)=>[seq(d),num(vals[i]),d,vals[i]]).sort((a,b)=>a[0]-b[0])
+ let w=c.clientWidth,h=c.clientHeight,g=c.getContext('2d'),ratio=devicePixelRatio;c.width=w*ratio;c.height=h*ratio;g.scale(ratio,ratio)
+ let css=getComputedStyle(document.body),color=n=>css.getPropertyValue('--'+n),vv=a.map(x=>x[1]).filter(x=>x!=null)
+ if(!vv.length)return
+ if(kind=='bar')vv.push(0)
+ let lo=Math.min(...vv),hi=Math.max(...vv),pad=(hi-lo||1)*.12;lo-=pad;hi+=pad
+ let f=v=>v.toLocaleString('zh-CN',{maximumSignificantDigits:7}),left=Math.min(w*.36,Math.max(44,f(hi).length*7+8)),space=w-left-15,step=space/(a.at(-1)[0]-a[0][0]+1),X=t=>left+(t-a[0][0]+.5)*step,Y=v=>18+(hi-v)/(hi-lo)*(h-62)
+ g.font='12px sans-serif';g.fillStyle=color('faint');g.textAlign='right'
+ for(let i=0;i<=4;i++){let val=lo+i*(hi-lo)/4,y=Y(val);g.fillText(f(val),left-7,y+4);g.strokeStyle=color('line');g.beginPath();g.moveTo(left,y);g.lineTo(w-12,y);g.stroke()}
+ g.textAlign='center';let label=-100,prev
+ for(let [t,v,d] of a){let x=X(t),y=Y(v)
+ if(x-label>74){g.fillStyle=color('faint');g.fillText(d.replace(/年$/,'').replace('年','/').replace('月','').replace('第','Q').replace('季度',''),Math.min(w-32,x),h-12);label=x}
+ if(v!==null){g.strokeStyle=g.fillStyle=color('trace');g.lineWidth=2.6
+ if(kind=='bar'){let b=Math.min(44,step*.61);g.fillRect(x-b/2,Y(0),b,y-Y(0))}
+ else{if(prev&&t==prev[0]+1){g.beginPath();g.moveTo(X(prev[0]),Y(prev[1]));g.lineTo(x,y);g.stroke()}g.beginPath();g.arc(x,y,step>16?3.6:1,0,Math.PI*2);g.fill()}}
+ prev=v===null?null:[t,v]}
+ c.onpointermove=ev=>{let a1=a.reduce((p,v)=>Math.abs(X(v[0])-ev.offsetX)<Math.abs(X(p[0])-ev.offsetX)?v:p);$('tip').hidden=false;$('tip').textContent=a1[2]+'　'+(a1[3]||'空白');$('tip').style.left=Math.max(0,Math.min(w-$('tip').offsetWidth,ev.offsetX))+'px'}
+ c.onpointerleave=()=>$('tip').hidden=true
+}
+function exportCSV(){
+ let [ds,ns,vs]=view.content[0],txt=[[ns[series],...ds],['数值',...vs[series]],['来源',dir[view.head.k][4]],['获取时间',view.head.created]].map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/csv'}));a.download='观澜-'+view.head.id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+const namesPlan={watch:'我的关注',pilot:'跨来源六项',current:'389 张月季更新候选',annual:'2,188 张年度表',all:'全部 2,912 项'}
+async function choosePlan(){let group=$('pickplan').value;if(data.auto&&!confirm('每日检查已开启，确认从下次开始使用这个范围？'))return;await api('plan',{group});await refresh();plan();toast('已保存范围')}
+async function resume(site){if(!confirm('请先确认限制已经解除。继续该站排队任务？'))return;await api('resume',{site});await refresh();plan()}
+async function manage(k){let ticket=++epoch;tab('collect');app.innerHTML='<section>正在加载采集管理…</section>';try{await refresh()}catch(err){if(mode=='collect')app.innerHTML='<section>采集记录未加载，请重试。<button onclick="manage()">重试</button></section>';return}if(ticket!=epoch||mode!='collect')return;showAll=false;
+ if(k)key=k;tab('collect');app.innerHTML='<div class="row"><h1>采集管理</h1><button class="small push" onclick="diagnose()">加载诊断</button></div><div id="perf" hidden></div><section><div class="row"><h2>统一采集计划</h2><button class="primary push" onclick="run(\'pilot\')">试跑跨来源六项</button></div><p>一次检查年度 GDP、季度 GDP、月度消费价格、北京消费市场正文、消费价格附件和 70 城房价。</p><div id="plan"></div><details><summary>更改每日范围</summary><div class="row"><select id="pickplan">'+Object.entries(namesPlan).map(([k,v])=>'<option value="'+k+'" '+(k==data.plan?'selected':'')+'>'+v+'</option>').join('')+'</select><button onclick="choosePlan()">保存范围</button></div><p>默认只检查关注表。大批量按目录顺序执行，全部可能耗时数小时。更改范围不取消已排队任务。</p></details></section><section><h2>单项获取</h2><p>全国 2,909 个年、季、月目录及 3 类发布稿。发布稿只查近期，请留空年份。</p><div class="row"><input type="search" id="search" placeholder="搜索表名或主题" oninput="choices()"><select id="freq" onchange="choices()"><option value="">全部频率</option><option>月度</option><option>季度</option><option>年度</option></select></div><div class="row sub"><select class="thin" aria-label="表名" id="choose" onchange="key=this.value;selected()"></select><input id="year" inputmode="numeric" maxlength="4" placeholder="留空取近期，或填年份"><button class="primary" onclick="run(\'one\')">立即获取</button></div><div id="choice"></div></section><details><summary>上传官方文件</summary><p>将文件归到上方选中的表。仅支持单表 XLSX 或 CSV，最大 5 MB。首列标题为“指标”，向右为各年、季度或月份。上传前请核对分类和单位。</p><div class="row"><input type="file" accept=".xlsx,.csv" id="file"><button onclick="upload()">上传并核对</button></div></details><section><div class="row"><h2>运行记录</h2><button class="push small" id="pause" onclick="action(\'pause\',!data.pause)"></button><button class="small" onclick="cancelQueue()">取消排队</button></div><p id="beat"></p><div class="row"><select id="filter" aria-label="筛选状态" onchange="filter=this.value;logs()"><option value="">所有状态</option><option>异常</option><option>待核对</option><option>无变化</option><option>读取中</option><option>排队</option></select><button onclick="downloadLog()">导出记录</button></div><div id="logs"></div></section>'
+ $('filter').value=filter;choices();plan();logs()
+}
+function choices(){
+ let a=Object.values(dir).filter(d=>d[4].toLowerCase().includes($('search').value.trim().toLowerCase())&&(!$('freq').value||d[1]==$('freq').value))
+ $('choose').innerHTML=a.map(r=>'<option value="'+r[0]+'" '+(key==r[0]?'selected':'')+'>'+e(r[1]+' · '+r[3])+'</option>').join('')
+ key=$('choose').value;selected()
+}
+function selected(){let on=data.watch.includes(key);$('choice').innerHTML=key?'<div class="row sub"><small>'+e(dir[key][4])+'</small><button class="clear" onclick="action(\'watch\','+(!on)+')">'+(on?'取消关注':'+ 加入关注')+'</button></div>':'没有匹配的表'}
+function plan(){
+ let cs=data.cycles.map(x=>'<div class="line">'+x.day+'　'+namesPlan[x.plan]+'　计划 '+x.total+' 项，新增 '+x.added+' 项　'+Object.entries(x.states).map(([k,v])=>e(k)+' '+v).join(' · ')+'</div>').join('')
+ let stopped=Object.entries(data.holds).map(([k,v])=>'<p>'+e(k)+' 已暂停 · '+e(v)+' <button onclick="resume(\''+e(k)+'\')">恢复此站</button></p>').join('')
+ $('plan').innerHTML='<div class="row"><b>'+namesPlan[data.plan]+' · '+data.total+' 项</b><small>每日 18:00 北京时间 · '+(data.auto?'已开启':'已关闭')+'</small><button class="push small" onclick="action(\'auto\','+(!data.auto)+')">'+(data.auto?'关闭每日检查':'开启每日检查')+'</button><button class="small" onclick="run(data.plan)">立即执行计划</button></div>'+stopped+'<div class="sub"><small>最近七次每日检查 · 排队 '+(data.counts['排队']||0)+' 项</small>'+(cs||'<p>还没有新版每日回执。上次调度日 '+(data.last||'暂无')+'</p>')+'</div>'
+}
+function diagnose(){let el=$('perf');el.hidden=!el.hidden;el.textContent=Object.entries(metrics).map(([k,v])=>k+'　'+v).join('\n')+'\n首页显示包含等待服务器、网络和本机绘制。服务端时间只覆盖应用处理。'}
+function logs(){
+ $('pause').textContent=data.pause?'继续采集':'暂停采集'
+ $('beat').textContent=(data.pause?'已暂停，当前读取结束后停止。':'')+'后台最近运行时间　'+(data.beat||'等待连接')+'　·　近期 '+data.jobs.length+' 条'
+ let jobs=data.jobs.filter(j=>!filter||j.status==filter)
+ $('logs').innerHTML=jobs.slice(0,showAll?4000:20).map(j=>'<div class="line row"><div class="thin"><h3>'+e(dir[j.k][3])+'</h3><small>'+j.created+' · '+e((j.period||j.source)+(j.batch?" · "+j.batch.slice(0,6):""))+' · '+e(j.msg)+'</small></div><span class="gold">'+j.status+'</span>'+(j.snap?'<button class="small" onclick="home('+j.id+',true)">查看</button>':j.status=='异常'&&!['csv','xlsx'].includes(j.source)?'<button class="small" onclick="retry('+j.id+')">重试</button>':'')+'<button class="small audit" onclick="auditJob('+j.id+')">核对</button>'+(j.raw?'<a href="/raw/'+j.id+'">原件</a>':'')+'</div>').join('')+((jobs.length>20||data.jobs.length>=60)?'<button onclick="expandLogs()">'+(showAll?'收起':'查看更多')+'</button>':'')||'<p>还没有符合条件的记录。</p>'
+}
+async function action(op,on){if(op=='auto'&&on&&(!data.total||!confirm('确认已核实访问条件，每日检查 '+data.total+' 项？'))){toast('请先加入关注并确认启用');return}await api(op,{k:key,on:on?1:0});await refresh();selected();plan();logs()}
+async function cancelQueue(){if(confirm('取消所有尚未开始的任务？')){await api('cancel');await refresh();logs()}}
+async function upload(){let file=$('file').files[0];if(!file)return toast('请先选择文件');await api('upload',{k:key,file});await after()}
+async function retry(id){await api('retry',{id});await after()}
+async function expandLogs(){showAll=!showAll;await refresh(showAll);if(mode=='collect')logs()}
+async function run(group){
+ if(group!='one'&&!confirm('按近期窗口依次获取，可能需要较长时间。确认已核实网站使用条件并继续？'))return
+ await api('start',{k:key,group,year:group=='one'?$('year')?.value||'':''});await after()
+}
+async function after(){filter='';await manage();if(!$('beat'))return;$('beat').scrollIntoView({block:'center'});toast(data.pause?'已排队，请检查暂停原因':'已提交，重复排队会合并')}
+async function downloadLog(){await refresh(true);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data.jobs.map(j=>({...j,table:dir[j.k][4]})),null,2)],{type:'application/json'}));a.download='观澜运行记录.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+setInterval(async()=>{if(mode!='collect'||document.hidden||!$('logs')||showBusy||showAll)return;showBusy=true;try{await refresh();if(mode=='collect'&&$('logs')){logs();plan()}}finally{showBusy=false}},6000)
+document.addEventListener('click',ev=>{if(!$('finder').contains(ev.target))$('found').hidden=true});window.onresize=draw;theme(false);start()
+</script></body></html>
